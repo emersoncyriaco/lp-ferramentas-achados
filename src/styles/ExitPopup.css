@@ -1,0 +1,136 @@
+
+/* Fundo escuro */
+.exit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+/* Caixa do popup */
+.exit-popup {
+  position: relative;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding: 40px 25px;
+
+  text-align: center;
+
+  background: #181a20;
+  color: #ffffff;
+
+  border: 1px solid #30343d;
+  border-radius: 20px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  animation: popupAppear 0.3s ease;
+}
+
+/* Botão fechar */
+.exit-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+
+  border: none;
+  background: transparent;
+
+  color: #999;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Etiqueta */
+.exit-tag {
+  display: inline-block;
+
+  margin-bottom: 18px;
+  padding: 7px 13px;
+
+  background: rgba(37, 211, 102, 0.12);
+  color: #25D366;
+
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Título */
+.exit-popup h2 {
+  margin-bottom: 15px;
+
+  font-size: 29px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+/* Descrição */
+.exit-popup p {
+  margin-bottom: 25px;
+
+  color: #b5b5b5;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Botão WhatsApp */
+.exit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 62px;
+
+  background: #25D366;
+  color: #ffffff;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 800;
+
+  transition: 0.3s;
+}
+
+.exit-button:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+/* Texto inferior */
+.exit-footer {
+  display: block;
+  margin-top: 15px;
+
+  color: #777;
+  font-size: 12px;
+}
+
+/* Animação */
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

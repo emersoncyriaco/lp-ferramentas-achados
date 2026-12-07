@@ -1,0 +1,211 @@
+
+/* ==========================
+   RESET E CONFIGURAÇÕES
+========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* ==========================
+   HERO - SEÇÃO PRINCIPAL
+========================== */
+
+.hero {
+  min-height: 10vh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 20px;
+  text-align: center;
+
+  /* CONTORNO */
+  border: 2px solid #fefe03;
+  border-radius: 16px;
+
+  /* ANIMAÇÃO DO CONTORNO */
+  animation: pulsar 2s ease-in-out infinite;
+
+  /* FUNDO */
+  background:
+    radial-gradient(
+      circle at top,
+      #25282e 0%,
+      #101114 65%
+    );
+}
+
+/* ==========================
+   ANIMAÇÃO PULSANTE
+========================== */
+
+@keyframes pulsar {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(254, 254, 3, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px rgba(254, 254, 3, 0);
+  }
+}
+
+/* ==========================
+   LOGO E TEXTO
+========================== */
+
+.hero-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  max-width: 450px;
+}
+
+.hero-logo img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+.hero-logo p {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+/* ==========================
+   BOTÃO WHATSAPP
+========================== */
+
+.hero-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 420px;
+  min-height: 72px;
+
+  background-color: #25D366;
+  color: #ffffff;
+
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  border-radius: 16px;
+  padding: 20px 28px;
+
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25);
+
+  transition: all 0.3s ease;
+}
+
+/* ÍCONE DO WHATSAPP */
+
+.whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.hero-button:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+}
+
+/* ==========================
+   DESCRIÇÕES
+========================== */
+
+.hero-descriptions {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #a39f9f;
+}
+
+.hero-descriptions-2 {
+  margin-top: 10px;
+  font-size: 12px;
+  text-decoration: underline;
+  color: #666;
+}
+
+/* ==========================
+   RESPONSIVIDADE - CELULAR
+========================== */
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 25px 22px;
+  }
+
+  .hero-logo {
+    gap: 22px;
+  }
+
+  .hero-logo img {
+    max-width: 220px;
+  }
+
+  .hero-logo p {
+    font-size: 27px;
+  }
+
+  .hero-button {
+    max-width: 100%;
+    min-height: 55px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+
+  .whatsapp-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ==========================
+   DESKTOP
+========================== */
+
+@media (min-width: 768px) {
+
+  .hero-logo img {
+    max-width: 300px;
+  }
+
+  .hero-logo p {
+    font-size: 42px;
+  }
+
+}
