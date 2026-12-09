@@ -15,6 +15,9 @@ const desconto = (o) => Math.round((1 - o.por / o.de) * 100);
 export default function Hero() {
   const [atual, setAtual] = useState(0);
 
+  // pré-carrega as fotos das próximas ofertas (a troca fica sem piscar)
+  useEffect(() => { OFERTAS_EXEMPLO.forEach((o) => { const i = new Image(); i.src = o.foto; }); }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setAtual((n) => (n + 1) % OFERTAS_EXEMPLO.length), 4200);
@@ -66,6 +69,7 @@ export default function Hero() {
           <div className="celular__chat">
             <p className="celular__aviso">Exemplo de oferta</p>
             <article className="oferta" key={atual}>
+              <img className="oferta__foto" src={oferta.foto} alt="" width="600" height="375" decoding="async" />
               <p className="oferta__selo"><Porca />Torque no preço</p>
               <p className="oferta__nome">{oferta.nome}</p>
               <p className="oferta__detalhe">{oferta.detalhe}</p>

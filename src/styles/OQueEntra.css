@@ -1,14 +1,24 @@
-.itens { display: grid; gap: 12px; max-width: var(--max); margin: 0 auto; }
+.itens { --cartao: #16283f; display: grid; gap: 14px; max-width: var(--max); margin: 0 auto; }
 .item {
-  display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(29, 53, 87, 0.75), rgba(29, 53, 87, 0.3));
+  overflow: hidden; border-radius: 18px;
+  background: var(--cartao);
   border: 1px solid var(--linha);
 }
+/* foto do produto no topo do cartão, escurecendo para o azul do cartão */
+.item__foto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1524; }
+.item__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.item__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 40, 63, 0) 40%, rgba(22, 40, 63, 0.82) 78%, var(--cartao)); }
+.item__corpo { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; margin-top: -30px; padding: 0 18px 20px; }
 .item__icone { display: grid; place-items: center; width: 56px; height: 62px; flex-shrink: 0; clip-path: var(--hexagono); background: var(--torque-ambar); color: var(--torque-azul-aco); }
 .item__icone svg { width: 26px; height: 26px; }
 .item h3 { font-family: var(--torque-fonte-marca); font-weight: 400; font-size: 1.15rem; }
 .item p { margin-top: 2px; font-size: 0.94rem; color: var(--torque-cinza); }
+/* o cartão entra com a foto se aproximando */
+.item[data-revela] .item__foto img { transform: scale(1.12); }
+.item.revelado .item__foto img { transform: none; }
+@media (hover: hover) { .item.revelado:hover .item__foto img { transform: scale(1.05); } }
 @media (min-width: 720px) {
   .itens { grid-template-columns: repeat(3, 1fr); }
-  .item { flex-direction: column; align-items: flex-start; padding: 24px; }
+  .item__corpo { flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 24px 26px; }
 }
+@media (prefers-reduced-motion: reduce) { .item__foto img { transform: none !important; } }
