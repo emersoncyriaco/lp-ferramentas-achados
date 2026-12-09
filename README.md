@@ -1,3 +1,15 @@
+# Torque Ofertas — página de captura
+
+Página única para levar o visitante ao grupo do WhatsApp, com a marca do kit em `src/assets/Torque_Ofertas_Kit_de_Marca`.
+
+- **Link do grupo:** `src/config.js` → `LINK_DO_GRUPO` (use o convite `https://chat.whatsapp.com/...`).
+- **Exemplos de oferta do "celular":** `src/config.js` → `OFERTAS_EXEMPLO` (o desconto é calculado sozinho).
+- **Seções:** `src/sections/` (Topo, Hero, Faixa, OQueEntra, ComoFunciona, ChamadaFinal, Rodape); estilos em `src/styles/`.
+- **Cores e fontes:** `src/index.css` (variáveis `--torque-*`, iguais às do kit).
+- Rodar: `npm start` (desenvolvimento) · `npm run build` (gera a pasta `build` para publicar).
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

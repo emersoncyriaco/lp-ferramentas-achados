@@ -1,114 +1,108 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LINK_DO_GRUPO } from "../config";
+import Porca from "./Porca";
+import { IconeWhatsApp, IconeFechar } from "./Icones";
 import "../styles/ExitPopup.css";
 
+/*
+  DOWNSELL: quando a pessoa toca em "voltar", aparece um alerta chamando para entrar no grupo.
+  Uma vez por visita (sessionStorage).
+
+  Como o "voltar" é segurado: a página cria uma entrada extra no histórico do navegador ("guarda").
+  - Ao abrir a página: funciona nos navegadores que aceitam guarda sem interação.
+  - No primeiro toque/clique/tecla: o Chrome só respeita guardas criadas depois de uma interação
+    (as criadas sem interação ele pula ao tocar em "voltar").
+  Se a pessoa só rolou a página e nunca tocou em nada, o Chrome pode sair direto: limite do navegador.
+
+  Botões do alerta:
+  - "Entrar no grupo": abre o grupo.
+  - "Não, obrigado": sai de verdade (volta para onde a pessoa estava).
+  - X, Esc ou toque fora: fecha e continua na página.
+  No computador, o alerta também aparece quando o mouse sai pelo topo da janela.
+*/
+const CHAVE = "exitPopupShown";
+const jaMostrado = () => { try { return sessionStorage.getItem(CHAVE) === "true"; } catch { return false; } };
+const marcarMostrado = () => { try { sessionStorage.setItem(CHAVE, "true"); } catch {} };
+
 export default function ExitPopup() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  const saindo = useRef(false);
 
   useEffect(() => {
-    // Se o downsell já apareceu nesta sessão, não intercepta novamente.
-    if (sessionStorage.getItem("exitPopupShown") === "true") {
-      return;
-    }
+    if (jaMostrado()) return;
 
-    let allowBack = false;
+    const guarda = () => window.history.pushState({ torqueGuarda: true }, "", window.location.href);
 
-    // Cria uma entrada adicional no histórico do navegador.
-    const addHistoryGuard = () => {
-      window.history.pushState(
-        { exitPopupGuard: true },
-        "",
-        window.location.href
-      );
+    // 1) ao abrir a página (o StrictMode do React roda o efeito duas vezes: não duplica)
+    if (!window.history.state?.torqueGuarda) guarda();
+
+    // 2) no primeiro toque, clique ou tecla (exceto no botão do grupo)
+    let ativado = false;
+    const aoInteragir = (e) => {
+      if (ativado || jaMostrado()) return;
+      if (e.target?.closest?.("[data-cta]")) return;
+      ativado = true;
+      guarda();
     };
+    document.addEventListener("click", aoInteragir, true);
+    document.addEventListener("keydown", aoInteragir, true);
 
-    // Evita duplicar a entrada em ambientes como React StrictMode.
-    if (!window.history.state?.exitPopupGuard) {
-      addHistoryGuard();
-    }
+    // quem toca em "entrar no grupo" não vê o alerta depois
+    const entrou = (e) => { if (e.target?.closest?.("[data-cta]")) marcarMostrado(); };
+    document.addEventListener("click", entrou);
 
-    const handleBack = () => {
-      // Permite a navegação quando o usuário fecha o popup.
-      if (allowBack) return;
-
-      // Não exibe novamente depois da primeira tentativa.
-      if (sessionStorage.getItem("exitPopupShown") === "true") {
-        return;
-      }
-
-      sessionStorage.setItem("exitPopupShown", "true");
-
-      // Exibe o downsell.
-      setIsOpen(true);
-
-      // Mantém o visitante na página enquanto o popup está aberto.
-      addHistoryGuard();
+    // "voltar": mostra o alerta (ou, se a pessoa escolheu sair, continua saindo)
+    const aoVoltar = () => {
+      if (saindo.current) { window.history.back(); return; }
+      if (jaMostrado()) return;
+      marcarMostrado();
+      setAberto(true);
     };
+    window.addEventListener("popstate", aoVoltar);
 
-    window.addEventListener("popstate", handleBack);
+    // computador: mouse saindo pelo topo da janela
+    const mouseSaindo = (e) => {
+      if (window.innerWidth <= 900 || e.clientY > 0 || e.relatedTarget || jaMostrado()) return;
+      marcarMostrado();
+      setAberto(true);
+    };
+    document.addEventListener("mouseout", mouseSaindo);
 
     return () => {
-      window.removeEventListener("popstate", handleBack);
+      document.removeEventListener("click", aoInteragir, true);
+      document.removeEventListener("keydown", aoInteragir, true);
+      document.removeEventListener("click", entrou);
+      window.removeEventListener("popstate", aoVoltar);
+      document.removeEventListener("mouseout", mouseSaindo);
     };
   }, []);
 
-  const closePopup = () => {
-    setIsOpen(false);
+  useEffect(() => {
+    if (!aberto) return;
+    const esc = (e) => e.key === "Escape" && setAberto(false);
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [aberto]);
 
-    // Libera a navegação normal.
-    // Remove a entrada adicional do histórico.
+  const naoObrigado = () => {
+    saindo.current = true;
+    setAberto(false);
     window.history.back();
   };
 
-  const goToOffer = () => {
-    window.location.href = "https://wa.me/5581983188776";
-  };
-
-  if (!isOpen) return null;
-
   return (
-    <div className="exit-overlay" onClick={closePopup}>
-      <div
-        className="exit-modal"
-        onClick={(event) => event.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="exit-title"
-      >
-        <button
-          className="exit-close"
-          onClick={closePopup}
-          aria-label="Fechar oferta"
-        >
-          ×
-        </button>
-
-        <span className="exit-tag">
-          ESPERE! TEMOS UMA OFERTA
-        </span>
-
-        <h2 id="exit-title">
-          Não vá embora ainda!
-        </h2>
-
-        <p>
-          Temos uma condição especial para você
-          aproveitar esta oportunidade.
-        </p>
-
-        <button
-          className="exit-cta"
-          onClick={goToOffer}
-        >
-          QUERO APROVEITAR A OFERTA
-        </button>
-
-        <button
-          className="exit-dismiss"
-          onClick={closePopup}
-        >
-          Não, obrigado. Quero sair.
-        </button>
+    <div className={`saida ${aberto ? "saida--on" : ""}`} onClick={() => setAberto(false)} aria-hidden={!aberto}>
+      <div className="saida__caixa" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-modal="true" aria-labelledby="saida-titulo" aria-describedby="saida-texto">
+        <button className="saida__fechar" type="button" onClick={() => setAberto(false)} aria-label="Fechar e continuar na página"><IconeFechar /></button>
+        <Porca className="saida__porca" girando={aberto} />
+        <p className="selo">Espera!</p>
+        <h2 id="saida-titulo">Não vá sem entrar no grupo.</h2>
+        <p id="saida-texto">As melhores ofertas de ferramentas acabam em minutos. Entre grátis e receba direto no seu WhatsApp.</p>
+        <a className="botao" href={LINK_DO_GRUPO} target="_blank" rel="noopener noreferrer" data-cta onClick={() => setAberto(false)}>
+          <IconeWhatsApp className="botao__icone" />
+          <span>Entrar no grupo grátis</span>
+        </a>
+        <button className="saida__nao" type="button" onClick={naoObrigado}>Não, obrigado. Quero sair.</button>
       </div>
     </div>
   );

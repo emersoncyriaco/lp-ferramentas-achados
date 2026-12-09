@@ -1,2 +1,1 @@
-@import "./styles/Hero.css";
-@import "./styles/Marketplaces.css";
+/* cada seção importa o próprio CSS (pasta styles); o básico e a marca ficam em index.css */

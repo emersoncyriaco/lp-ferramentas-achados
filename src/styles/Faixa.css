@@ -1,0 +1,6 @@
+/* faixa âmbar em movimento */
+.faixa { overflow: hidden; padding: 14px 0; background: var(--torque-ambar); color: var(--torque-azul-aco); transform: rotate(-1.6deg) scale(1.05); }
+.faixa__trilho { display: flex; align-items: center; gap: 18px; width: max-content; animation: corre 28s linear infinite; }
+.faixa__trilho span { font-family: var(--torque-fonte-chamada); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.faixa__trilho i { width: 12px; height: 13px; flex-shrink: 0; clip-path: var(--hexagono); background: var(--torque-azul-aco); }
+@keyframes corre { to { transform: translateX(-50%); } }

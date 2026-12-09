@@ -1,0 +1,14 @@
+.itens { display: grid; gap: 12px; max-width: var(--max); margin: 0 auto; }
+.item {
+  display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(29, 53, 87, 0.75), rgba(29, 53, 87, 0.3));
+  border: 1px solid var(--linha);
+}
+.item__icone { display: grid; place-items: center; width: 56px; height: 62px; flex-shrink: 0; clip-path: var(--hexagono); background: var(--torque-ambar); color: var(--torque-azul-aco); }
+.item__icone svg { width: 26px; height: 26px; }
+.item h3 { font-family: var(--torque-fonte-marca); font-weight: 400; font-size: 1.15rem; }
+.item p { margin-top: 2px; font-size: 0.94rem; color: var(--torque-cinza); }
+@media (min-width: 720px) {
+  .itens { grid-template-columns: repeat(3, 1fr); }
+  .item { flex-direction: column; align-items: flex-start; padding: 24px; }
+}

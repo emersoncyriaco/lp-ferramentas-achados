@@ -1,0 +1,16 @@
+/* barra do topo, fixa e com vidro */
+.topo {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+  background: rgba(15, 27, 45, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linha);
+  animation: desce 0.8s var(--ease) both;
+}
+@keyframes desce { from { transform: translateY(-100%); } to { transform: none; } }
+.topo__logo img { width: 150px; height: auto; }
+.topo__selo {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255, 183, 3, 0.35); background: rgba(255, 183, 3, 0.08);
+  font-family: var(--torque-fonte-chamada); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--torque-ambar);
+}
+@media (min-width: 720px) { .topo__logo img { width: 180px; } }

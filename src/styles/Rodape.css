@@ -1,0 +1,4 @@
+.rodape { padding: 36px var(--gutter) calc(100px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--linha); color: var(--torque-cinza); font-size: 0.84rem; }
+.rodape img { width: 140px; height: auto; margin: 0 auto; opacity: 0.9; }
+.rodape span { display: block; margin-top: 16px; font-size: 0.76rem; opacity: 0.8; }
+@media (min-width: 960px) { .rodape { padding-bottom: 40px; } }

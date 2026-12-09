@@ -1,0 +1,11 @@
+:root {
+  --torque-azul-aco: #0F1B2D;   /* fundo principal */
+  --torque-ambar: #FFB703;      /* marca, preço, destaques */
+  --torque-azul-medio: #1D3557; /* cards, brilho do fundo */
+  --torque-branco: #F4F6FA;     /* textos */
+  --torque-cinza: #8EA0B8;      /* preço antigo, detalhes */
+  --torque-ambar-escuro: #C98A00; /* âmbar sobre fundo branco */
+  --torque-fonte-marca: "Archivo Black", sans-serif;
+  --torque-fonte-chamada: "Oswald", sans-serif;
+  --torque-fonte-texto: "Poppins", sans-serif;
+}

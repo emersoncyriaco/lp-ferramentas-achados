@@ -1,0 +1,13 @@
+.final { padding: 64px var(--gutter) 84px; }
+.final__caixa {
+  position: relative; overflow: hidden; isolation: isolate; max-width: 760px; margin: 0 auto; padding: 44px 22px; border-radius: 26px; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, #ffcb3d, var(--torque-ambar) 55%, #f2a900);
+  color: var(--torque-azul-aco); box-shadow: 0 30px 80px -30px rgba(255, 183, 3, 0.55);
+}
+.final__porca { position: absolute; z-index: -1; right: -60px; bottom: -70px; width: 240px; color: rgba(15, 27, 45, 0.1); animation: gira 40s linear infinite reverse; }
+.final__caixa h2 { margin-top: 10px; font-family: var(--torque-fonte-marca); font-weight: 400; font-size: clamp(2.3rem, 11vw, 3.6rem); line-height: 1; letter-spacing: -0.01em; }
+.final__caixa > p:not(.selo) { margin: 12px auto 0; max-width: 32ch; font-weight: 600; }
+.final__caixa .botao { margin-top: 26px; width: 100%; max-width: 400px; }
+.final__caixa small { display: block; margin-top: 14px; font-size: 0.84rem; font-weight: 600; opacity: 0.75; }
+@media (max-width: 400px) { .final__caixa { padding-inline: 16px; } }
+@media (min-width: 720px) { .final__caixa { padding: 60px 40px; } }

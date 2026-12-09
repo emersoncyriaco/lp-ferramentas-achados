@@ -1,0 +1,10 @@
+/* botão fixo no celular */
+.fixo {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, rgba(15, 27, 45, 0.95) 35%);
+  transform: translateY(115%); transition: transform 0.5s var(--ease);
+}
+.fixo--on { transform: none; }
+.botao--fixo { width: 100%; min-height: 54px; font-size: 1.05rem; }
+@media (min-width: 960px) { .fixo { display: none; } }
