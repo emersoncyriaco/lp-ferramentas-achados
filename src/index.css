@@ -19,6 +19,9 @@
   --torque-branco: #F4F6FA;
   --torque-cinza: #8EA0B8;
   --torque-ambar-escuro: #C98A00;
+  /* verde do WhatsApp: só nos botões que levam ao grupo */
+  --whatsapp: #25D366;
+  --whatsapp-brilho: 37, 211, 102;
   --torque-fonte-marca: "Archivo Black", "Arial Black", sans-serif;
   --torque-fonte-chamada: "Oswald", "Arial Narrow", sans-serif;
   --torque-fonte-texto: "Poppins", system-ui, sans-serif;
@@ -60,15 +63,15 @@ ul, ol { list-style: none; }
 .selo__ponto::after { content: ""; position: absolute; inset: 0; background: inherit; animation: pisca 1.6s ease-in-out infinite; }
 @keyframes pisca { 50% { opacity: 0.25; } }
 
-/* ---------- botão do grupo ---------- */
+/* ---------- botão do grupo (verde do WhatsApp, texto azul-aço: contraste 8,8:1) ---------- */
 .botao {
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 60px; padding: 0 20px; border-radius: 14px;
-  background: var(--torque-ambar); color: var(--torque-azul-aco);
+  background: var(--whatsapp); color: var(--torque-azul-aco);
   font-family: var(--torque-fonte-chamada); font-weight: 700; font-size: clamp(1rem, 4.6vw, 1.15rem);
   letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
-  box-shadow: 0 0 0 0 rgba(255, 183, 3, 0.55), 0 14px 30px -10px rgba(255, 183, 3, 0.6);
+  box-shadow: 0 0 0 0 rgba(var(--whatsapp-brilho), 0.55), 0 14px 30px -10px rgba(var(--whatsapp-brilho), 0.6);
   animation: respira 2.6s ease-in-out infinite;
   transition: transform 0.35s var(--ease);
   -webkit-user-select: none; user-select: none;
@@ -80,7 +83,7 @@ ul, ol { list-style: none; }
   transform: translateX(-130%); animation: brilho 3.4s var(--ease) infinite 1.2s;
 }
 @keyframes brilho { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
-@keyframes respira { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 183, 3, 0.45), 0 14px 30px -10px rgba(255, 183, 3, 0.6); } 50% { box-shadow: 0 0 0 10px rgba(255, 183, 3, 0), 0 14px 30px -10px rgba(255, 183, 3, 0.6); } }
+@keyframes respira { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--whatsapp-brilho), 0.45), 0 14px 30px -10px rgba(var(--whatsapp-brilho), 0.6); } 50% { box-shadow: 0 0 0 10px rgba(var(--whatsapp-brilho), 0), 0 14px 30px -10px rgba(var(--whatsapp-brilho), 0.6); } }
 .botao__icone { width: 24px; height: 24px; flex-shrink: 0; }
 .botao__seta { width: 20px; height: 20px; transition: transform 0.35s var(--ease); }
 .botao:active { transform: scale(0.97); }
@@ -90,8 +93,8 @@ ul, ol { list-style: none; }
   .botao:hover { transform: translateY(-2px); }
   .botao:hover .botao__seta { transform: translateX(4px); }
 }
-.botao--escuro { background: var(--torque-azul-aco); color: var(--torque-ambar); animation: none; box-shadow: 0 14px 30px -12px rgba(15, 27, 45, 0.7); }
-.botao--escuro::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 183, 3, 0.25) 50%, transparent 70%); }
+/* na caixa âmbar da chamada final: o mesmo verde, com sombra escura para destacar do fundo */
+.botao--escuro { animation: none; box-shadow: 0 0 0 2px rgba(15, 27, 45, 0.9), 0 16px 30px -12px rgba(15, 27, 45, 0.6); }
 
 /* ---------- porca: "aperto" ao entrar ---------- */
 .porca--aperto { animation: aperto 1s var(--ease) both; }
